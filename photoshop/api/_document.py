@@ -87,7 +87,8 @@ class Document(Photoshop):
     @property
     def activeLayer(self) -> PS_Layer:
         """The selected layer."""
-        type_ = self.eval_javascript("app.activeDocument.activeLayer.typename")
+        # type_ = self.eval_javascript("app.activeDocument.activeLayer.typename")
+        type_ = "ArtLayer"
         mappings = {"LayerSet": LayerSet, "ArtLayer": ArtLayer}
         func = mappings[type_]
         return func(self.app.activeLayer)
